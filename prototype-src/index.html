@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#171c1a" />
+    <meta
+      name="description"
+      content="Elite Flyer — a rubberhose airplane obstacle-course prototype."
+    />
+    <title>Elite Flyer</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./game.js"></script>
+  </head>
+  <body>
+    <div class="film-sprockets" aria-hidden="true"></div>
+    <main class="flyers-page" id="app">
+      <section class="game-cabinet" aria-label="Elite Flyer game">
+        <header class="marquee">
+          <div class="marquee-kicker">
+            <span>LOBSTER LABZ PRESENTS</span>
+            <span>PROTOTYPE REELS 01–02</span>
+          </div>
+          <div class="logo-lockup" aria-label="Elite Flyer">
+            <span class="logo-cloud">ELITE</span>
+            <span class="logo-flyers">FLYER</span>
+          </div>
+          <p>Hold to climb · Release to dive · Clear every gate</p>
+        </header>
+
+        <div class="stage-frame" id="stage">
+          <canvas
+            id="gameCanvas"
+            class="game-canvas"
+            aria-label="Side-scrolling airplane obstacle course"
+          ></canvas>
+
+          <section class="splash-layer" id="splashScreen" aria-labelledby="splashTitle">
+            <div class="splash-burst" aria-hidden="true"></div>
+            <div class="intro-plane" aria-hidden="true">
+              <span class="intro-plane-tail"></span>
+              <span class="intro-plane-body"></span>
+              <span class="intro-plane-wing"></span>
+              <span class="intro-plane-propeller"></span>
+            </div>
+            <div class="studio-slate">
+              <span>LOBSTER LABZ</span>
+              <small>PROUDLY PRESENTS</small>
+            </div>
+            <div class="splash-content">
+              <h1 class="splash-title" id="splashTitle">
+                <span>ELITE</span>
+                <strong>FLYER</strong>
+              </h1>
+              <p class="splash-copy">A high-flying rubberhose adventure</p>
+              <button class="intro-enter" id="enterButton" type="button">
+                <span>TAP TO FLY</span>
+                <small>TOUCHSCREEN READY</small>
+              </button>
+            </div>
+          </section>
+
+          <div class="hud is-hidden" id="hud" aria-live="polite">
+            <div class="hud-ticket">
+              <small>SCORE</small>
+              <strong id="score">000000</strong>
+            </div>
+            <div class="hud-center">
+              <span class="level-badge" id="levelBadge">1</span>
+              <div>
+                <small id="hudLevelName">REEL 1 · MORNING MENACE</small>
+                <div class="progress-track">
+                  <span id="progressBar"></span>
+                </div>
+              </div>
+            </div>
+            <div class="hud-actions">
+              <div class="hearts" id="hearts" aria-label="3 health remaining">
+                <span>♥</span><span>♥</span><span>♥</span>
+              </div>
+              <button class="round-button" id="soundButton" type="button" aria-label="Mute sound">♪</button>
+              <button class="round-button" id="pauseButton" type="button" aria-label="Pause game">‖</button>
+            </div>
+          </div>
+
+          <section class="menu-layer is-hidden" id="selectScreen" aria-labelledby="selectTitle">
+            <div class="menu-heading">
+              <span class="eyebrow">CHOOSE YOUR PILOT</span>
+              <h1 id="selectTitle">Who&apos;s taking the stick?</h1>
+              <p>
+                Pick one of four pilots, choose a course, and take to the sky.
+              </p>
+            </div>
+            <div class="hangar-options">
+              <div class="pilot-grid" id="pilotGrid"></div>
+              <div class="course-select">
+                <span class="course-select-label">SELECT COURSE</span>
+                <div
+                  class="level-picker"
+                  id="levelPicker"
+                  aria-label="Choose a playable course"
+                ></div>
+              </div>
+            </div>
+            <button class="takeoff-button" id="startButton" type="button">
+              <span id="startReelLabel">START REEL 01</span>
+              <small id="startReelAction">TAKE OFF!</small>
+            </button>
+          </section>
+
+          <section class="countdown-layer is-hidden" id="countdownScreen" aria-live="assertive">
+            <span class="eyebrow">PROPELLER READY</span>
+            <strong id="countdownNumber">3</strong>
+          </section>
+
+          <section class="result-layer is-hidden" id="pauseScreen">
+            <span class="eyebrow">REEL STOPPED</span>
+            <h2>Intermission!</h2>
+            <p>The clouds will stay angry. Take your time.</p>
+            <button class="takeoff-button compact" id="resumeButton" type="button">RESUME FLIGHT</button>
+          </section>
+
+          <section class="result-layer is-hidden" id="resultScreen" aria-live="assertive">
+            <span class="eyebrow" id="resultEyebrow">CRASHED REEL</span>
+            <h2 id="resultTitle">The sky bites back!</h2>
+            <p id="resultCopy"></p>
+            <div class="result-score" id="resultScore">000000</div>
+            <div class="result-actions">
+              <button class="takeoff-button compact" id="replayButton" type="button">FLY AGAIN</button>
+              <button class="paper-button" id="hangarButton" type="button">CHANGE PILOT</button>
+            </div>
+          </section>
+
+          <div class="touch-controls is-hidden" id="touchControls" aria-label="Flight controls">
+            <button class="flight-button" id="flightButton" type="button">HOLD TO CLIMB</button>
+          </div>
+        </div>
+
+        <footer class="reel-footer">
+          <div class="control-note">
+            <strong>FLIGHT MANUAL</strong>
+            <span>Touch / Space / W = climb</span>
+            <span>Release = dive</span>
+            <span>P / Esc = pause</span>
+          </div>
+          <div class="level-reel" id="levelReel" aria-label="Eight-level campaign roadmap"></div>
+          <div class="prototype-note">
+            <strong>EXPANSION CHASSIS</strong>
+            <span>2 courses live · 4 pilots · 8 reels · 2 boss fights</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+    <noscript>This game requires JavaScript to run.</noscript>
+  </body>
+</html>
