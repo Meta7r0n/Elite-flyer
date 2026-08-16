@@ -1,3 +1,4 @@
+function bootEliteFlyer() {
 (() => {
   "use strict";
 
@@ -207,33 +208,36 @@
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
   function bindTap(element, handler) {
-    let suppressClickUntil = 0;
+    if (!element) {
+      throw new Error("Elite Flyer could not bind a required touch control.");
+    }
 
-    element.addEventListener(
-      "touchstart",
-      () => {
-        if (!element.disabled) element.classList.add("is-pressed");
-      },
-      { passive: true },
-    );
-    element.addEventListener("touchcancel", () => {
+    let suppressDuplicateUntil = 0;
+    const press = () => {
+      if (!element.disabled) element.classList.add("is-pressed");
+    };
+    const release = () => {
       element.classList.remove("is-pressed");
-    });
-    element.addEventListener(
-      "touchend",
-      (event) => {
-        element.classList.remove("is-pressed");
-        if (element.disabled) return;
-        if (event.cancelable) event.preventDefault();
-        suppressClickUntil = Date.now() + 700;
-        handler(event);
-      },
-      { passive: false },
-    );
-    element.addEventListener("click", (event) => {
-      if (Date.now() < suppressClickUntil || element.disabled) return;
+    };
+    const activate = (event) => {
+      release();
+      if (element.disabled) return;
+
+      const now = Date.now();
+      if (now < suppressDuplicateUntil) return;
+      suppressDuplicateUntil = now + 650;
+
+      if (event.cancelable) event.preventDefault();
       handler(event);
-    });
+    };
+
+    element.addEventListener("pointerdown", press, { passive: true });
+    element.addEventListener("pointercancel", release);
+    element.addEventListener("pointerup", activate, { passive: false });
+    element.addEventListener("touchstart", press, { passive: true });
+    element.addEventListener("touchcancel", release);
+    element.addEventListener("touchend", activate, { passive: false });
+    element.addEventListener("click", activate);
   }
 
   const game = {
@@ -2466,3 +2470,11 @@
   setStatus("splash");
   requestAnimationFrame(draw);
 })();
+  document.documentElement.dataset.eliteFlyerReady = "true";
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootEliteFlyer, { once: true });
+} else {
+  bootEliteFlyer();
+}
