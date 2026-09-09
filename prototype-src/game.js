@@ -18,7 +18,7 @@ function bootEliteFlyer() {
       id: "goon-6378",
       name: "SMOKE",
       callout: "THE HEAVY HITTER",
-      image: "./assets/smoke.png",
+      image: "./assets/smoke-restored.png",
       accent: "#d8512d",
       available: true,
       crop: { x: 0.27, y: 0.035, width: 0.44, height: 0.46 },
@@ -27,7 +27,7 @@ function bootEliteFlyer() {
       id: "moxie",
       name: "LARRY",
       callout: "THE SHARP SHOOTER",
-      image: "./assets/larry.png",
+      image: "./assets/larry-restored.png",
       accent: "#f3a619",
       available: true,
       crop: { x: 0.31, y: 0.035, width: 0.44, height: 0.48 },
@@ -36,7 +36,7 @@ function bootEliteFlyer() {
       id: "stoned-phillips",
       name: "STONED PHILLIPS",
       callout: "THE CLOUD CRUISER",
-      image: "./assets/stoned-phillips-v1.png",
+      image: "./assets/stoned-phillips-v2.png",
       accent: "#6f9fb5",
       available: true,
       crop: { x: 0.24, y: 0.025, width: 0.5, height: 0.49 },
@@ -45,7 +45,7 @@ function bootEliteFlyer() {
       id: "pyro",
       name: "PYRO",
       callout: "THE SHORT-FUSE ACE",
-      image: "./assets/pyro-v1.png",
+      image: "./assets/pyro-v2.png",
       accent: "#d96a2f",
       available: true,
       crop: { x: 0.23, y: 0.015, width: 0.54, height: 0.5 },
@@ -53,10 +53,10 @@ function bootEliteFlyer() {
   ];
 
   const ENEMY_ART = {
-    cloud: "./assets/storm-cloud-v2.png",
-    sunflower: "./assets/angry-sunflower-v2.png",
-    seagulls: "./assets/seagull-flock-v1.png",
-    lobsterClaw: "./assets/lobster-claw-v1.png",
+    cloud: "./assets/storm-cloud-v3.png",
+    sunflower: "./assets/angry-sunflower-v3.png",
+    seagulls: "./assets/seagull-flock-v3.png",
+    lobsterClaw: "./assets/lobster-claw-v2.png",
   };
 
   const LEVELS = [
@@ -1219,74 +1219,66 @@ function bootEliteFlyer() {
     );
     const spriteBottom = endY + 5;
     const spriteTop = spriteBottom - spriteHeight;
-    const bankBottom = spriteTop + spriteHeight * 0.36;
     const wobble = Math.sin(time * 2.45 + phase) * 0.035;
 
     ctx.save();
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
 
-    const bankGradient = ctx.createLinearGradient(0, -20, 0, bankBottom + 22);
-    bankGradient.addColorStop(0, "#738995");
-    bankGradient.addColorStop(0.56, "#596c77");
-    bankGradient.addColorStop(1, "#3f515b");
-    ctx.fillStyle = bankGradient;
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.moveTo(centerX - width * 0.37, -28);
-    ctx.lineTo(centerX + width * 0.37, -28);
-    ctx.bezierCurveTo(
-      centerX + width * 0.4,
-      bankBottom * 0.25,
-      centerX + width * 0.3,
-      bankBottom * 0.68,
-      centerX + width * 0.23,
-      bankBottom,
-    );
-    ctx.quadraticCurveTo(
-      centerX,
-      bankBottom + 23,
-      centerX - width * 0.23,
-      bankBottom,
-    );
-    ctx.bezierCurveTo(
-      centerX - width * 0.3,
-      bankBottom * 0.68,
-      centerX - width * 0.4,
-      bankBottom * 0.25,
-      centerX - width * 0.37,
-      -28,
-    );
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    // Two elastic rubberhose arms lower the cloud into the flight lane.
+    for (const side of [-1, 1]) {
+      const originX = centerX + side * width * 0.24;
+      const gripX = centerX + side * spriteWidth * 0.3;
+      const gripY = spriteTop + spriteHeight * 0.28;
+      const sway = Math.sin(time * 1.75 + phase + side * 0.8) * 10;
 
-    ctx.strokeStyle = "rgba(231, 241, 239, 0.52)";
-    ctx.lineWidth = 3;
-    for (const offset of [-0.2, 0, 0.2]) {
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 25;
       ctx.beginPath();
-      ctx.moveTo(centerX + width * offset, -10);
+      ctx.moveTo(originX, -30);
       ctx.bezierCurveTo(
-        centerX + width * (offset + 0.05),
-        bankBottom * 0.3,
-        centerX + width * (offset - 0.04),
-        bankBottom * 0.64,
-        centerX + width * offset * 0.72,
-        bankBottom - 8,
+        originX - side * 28 + sway,
+        gripY * 0.3,
+        gripX + side * 34 - sway,
+        gripY * 0.72,
+        gripX,
+        gripY,
       );
       ctx.stroke();
-    }
+      ctx.strokeStyle = "#52636b";
+      ctx.lineWidth = 15;
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(220, 232, 229, 0.6)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
 
-    ctx.strokeStyle = "#e8bc43";
-    ctx.lineWidth = 4;
-    const boltY = Math.max(25, bankBottom * 0.52);
-    ctx.beginPath();
-    ctx.moveTo(centerX - 9, boltY - 18);
-    ctx.lineTo(centerX + 3, boltY - 5);
-    ctx.lineTo(centerX - 4, boltY + 3);
-    ctx.lineTo(centerX + 10, boltY + 19);
-    ctx.stroke();
+      // A four-finger glove visibly grips the cloud instead of blending into it.
+      ctx.save();
+      ctx.translate(gripX, gripY);
+      ctx.rotate(side * (0.18 + wobble));
+      ctx.fillStyle = PAPER;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 15, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      for (let finger = -1; finger <= 1; finger += 1) {
+        ctx.beginPath();
+        ctx.ellipse(
+          side * (7 + finger * 4),
+          8 + Math.abs(finger) * 2,
+          5,
+          10,
+          side * 0.3,
+          0,
+          Math.PI * 2,
+        );
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
 
     ctx.translate(centerX, spriteBottom - spriteHeight / 2);
     ctx.rotate(wobble);

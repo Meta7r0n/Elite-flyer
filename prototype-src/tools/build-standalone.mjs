@@ -34,14 +34,14 @@ const [
 const dataUri = (buffer) => `data:image/png;base64,${buffer.toString("base64")}`;
 
 const bundledScript = script
-  .replace("./assets/smoke.png", dataUri(smokeImage))
-  .replace("./assets/larry.png", dataUri(larryImage))
-  .replace("./assets/stoned-phillips-v1.png", dataUri(stonedPhillipsImage))
-  .replace("./assets/pyro-v1.png", dataUri(pyroImage))
-  .replace("./assets/storm-cloud-v2.png", dataUri(cloudImage))
-  .replace("./assets/angry-sunflower-v2.png", dataUri(sunflowerImage))
-  .replace("./assets/seagull-flock-v1.png", dataUri(seagullImage))
-  .replace("./assets/lobster-claw-v1.png", dataUri(lobsterClawImage));
+  .replace("./assets/smoke-restored.png", dataUri(smokeImage))
+  .replace("./assets/larry-restored.png", dataUri(larryImage))
+  .replace("./assets/stoned-phillips-v2.png", dataUri(stonedPhillipsImage))
+  .replace("./assets/pyro-v2.png", dataUri(pyroImage))
+  .replace("./assets/storm-cloud-v3.png", dataUri(cloudImage))
+  .replace("./assets/angry-sunflower-v3.png", dataUri(sunflowerImage))
+  .replace("./assets/seagull-flock-v3.png", dataUri(seagullImage))
+  .replace("./assets/lobster-claw-v2.png", dataUri(lobsterClawImage));
 
 const output = markup
   .replace(
